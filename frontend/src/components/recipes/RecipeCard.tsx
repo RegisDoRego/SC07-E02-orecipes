@@ -1,4 +1,5 @@
 import type IRecipe from "../../@types/recipe";
+import { Link } from "react-router";
 
 interface RecipeCardProps {
     recipe: IRecipe;
@@ -10,7 +11,7 @@ function RecipeCard({ recipe }: RecipeCardProps) {
             <img src={recipe.thumbnail} alt={recipe.title} />
             <h2>{recipe.title}</h2>
             <p>Difficulté: {recipe.difficulty}</p>
-            <button type="button">Voir la recette</button>
+            <Link to={`/recipes/${recipe.slug}`}>Voir la recette</Link>
         </div>
     );
 }
