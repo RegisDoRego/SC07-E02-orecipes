@@ -1,3 +1,11 @@
+
+interface IIngredients {
+  id: number;
+  name: string;
+  quantity: number | string;
+  unit: string
+}
+
 interface IRecipe {
   id: number;
   slug: string;
@@ -6,13 +14,8 @@ interface IRecipe {
   difficulty: string;
   author: string
   description: string
-  instructions: [{string}]
-  ingredients: [{
-    name: string;
-    id: number;
-    quantity: number | string;
-    unit: string
-  }]
+  instructions: string[]
+  ingredients: IIngredients[]
 
 }
 
