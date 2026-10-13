@@ -1,21 +1,25 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
-function Sidebar() {
+interface SidebarProps {
+  recipes: { id: number; title: string }[];
+};
 
-    return(
-        
-        <nav className="sidebar">
-            <h3>Accueil</h3>
-            <ul>
-                <li>Cookies au beurre de cacachuète</li>
-                <li>Macaron framboisier</li>
-                <li>Tarte au citron meringué</li>
-                <li>Amandier</li>
-                <li>Fondant au chocolat sans gluten</li>
-                <li>Tarte banoffee</li>
-            </ul>
-        </nav>
-    );
+
+
+function Sidebar({ recipes }: SidebarProps) {
+  return (
+    <nav className="sidebar">
+      <h3>Accueil</h3>
+      <ul>
+        {recipes.map((recipe) => (
+          <li key={recipe.id}>
+            <Link to={`/recipes/${recipe.id}`}>{recipe.title}</Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
 }
+
 
 export default Sidebar;

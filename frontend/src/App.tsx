@@ -33,7 +33,7 @@ function App() {
 		<div className="app">
 			<Header />
 			<Hero recipes={recipes} />
-			<Sidebar />
+			<Sidebar recipes={recipes}/>
 		</div>
 	);
 }
