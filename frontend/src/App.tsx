@@ -1,12 +1,14 @@
-import { useState } from 'react'
+import Header from './components/header/Header'
+import Sidebar from './components/sidebar/Sidebar'
+import Hero from './components/hero/hero'
 
 function App() {
   
 
   return (
-    <>
-      <h1>Miaou</h1>
-    </>
+      <div>
+        <Header /><Sidebar /> <Hero />
+      </div>      
   )
 }
 
