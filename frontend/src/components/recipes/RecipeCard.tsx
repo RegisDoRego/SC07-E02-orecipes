@@ -1,15 +1,18 @@
-import { Link } from 'react-router-dom';
+import type IRecipe from "../../@types/recipe";
 
-function RecipeCard() {
+interface RecipeCardProps {
+    recipe: IRecipe;
+}
 
-    return(
-        <article className="recipecard">
-            <img src="https://www.giallozafferano.fr/images/20-2085/cookies_650x433_wm.jpg" alt="cookies" />
-            <h2>Cookies au beurre de cacahuète</h2>
-            <p>Difficulté : Facile</p>
+function RecipeCard({ recipe }: RecipeCardProps) { 
+    return (
+        <div className="recipe-card">
+            <img src={recipe.thumbnail} alt={recipe.title} />
+            <h2>{recipe.title}</h2>
+            <p>Difficulté: {recipe.difficulty}</p>
             <button type="button">Voir la recette</button>
-        </article>
-    )
+        </div>
+    );
 }
 
 export default RecipeCard;
