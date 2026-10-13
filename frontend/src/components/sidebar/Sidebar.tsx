@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 
 interface SidebarProps {
-  recipes: { id: number; title: string }[];
+  recipes: { id: number; title: string; slug: string }[];
 };
 
 
@@ -13,7 +13,7 @@ function Sidebar({ recipes }: SidebarProps) {
       <ul>
         {recipes.map((recipe) => (
           <li key={recipe.id}>
-            <Link to={`/recipes/${recipe.id}`}>{recipe.title}</Link>
+            <Link to={`/recipes/${recipe.slug}`}>{recipe.title}</Link>
           </li>
         ))}
       </ul>

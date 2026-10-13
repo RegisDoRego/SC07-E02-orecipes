@@ -33,14 +33,11 @@ function App() {
 		getRecipes();
 	}, []);
 
-	console.log("recipes :", recipes);
-
-
 	return (
 		<div className="app">
 			<Routes>
-				<Route path="/" element={<Hero recipes={recipes} />} />
 				<Route path="/recipes/:slug" element={<RecipePage recipes={recipes} />} />
+				<Route path="/recipes/:id" element={<RecipePage recipes={recipes} />} />
 			</Routes>
 			<Header />
 		
